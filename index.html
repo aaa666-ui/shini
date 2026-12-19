@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تحدّي واستبيان شيني - جامعة بيرزيت 🥤🥪</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2e7d32;
+            --primary-dark: #1b5e20;
+            --secondary-color: #ff9800;
+            --accent-color: #e65100;
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+            --success-color: #10b981;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+            background-image: radial-gradient(circle at top right, rgba(46, 125, 50, 0.15), transparent 40%),
+                              radial-gradient(circle at bottom left, rgba(255, 152, 0, 0.1), transparent 40%);
+        }
+
+        .game-container {
+            width: 100%;
+            max-width: 520px;
+            background: var(--card-bg);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            border: 1px solid var(--border-color);
+            position: relative;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Header Banner */
+        .banner {
+            position: relative;
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
+            padding: 24px 20px;
+            text-align: center;
+            border-bottom: 2px solid var(--secondary-color);
+            overflow: hidden;
+        }
+
+        .banner::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .banner h1 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 6px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .banner p {
+            font-size: 0.85rem;
+            color: #d1fae5;
+            font-weight: 600;
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--secondary-color);
+            color: #000;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-top: 8px;
+            box-shadow: 0 2px 8px rgba(255, 152, 0, 0.3);
+        }
+
+        /* Progress Bar */
+        .progress-wrapper {
+            padding: 16px 20px 8px 20px;
+            background: rgba(15, 23, 42, 0.4);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .progress-title {
+            color: var(--secondary-color);
+        }
+
+        .progress-count {
+            color: var(--text-main);
+            background: rgba(255,255,255,0.1);
+            padding: 2px 8px;
+            border-radius: 12px;
+        }
+
+        .progress-track {
+            height: 8px;
+            background: #0f172a;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary-color), var(--success-color));
+            width: 0%;
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 10px;
+        }
+
+        /* Screen / Form Content */
+        .content-area {
+            padding: 20px;
+            min-height: 380px;
+        }
+
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+            animation: slideIn 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-15px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .section-tag {
+            font-size: 0.75rem;
+            color: var(--secondary-color);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+            display: inline-block;
+            background: rgba(255, 152, 0, 0.12);
+            padding: 3px 10px;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 152, 0, 0.2);
+        }
+
+        .question-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.5;
+            margin-bottom: 18px;
+        }
+
+        .question-subtitle {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: -12px;
+            margin-bottom: 16px;
+        }
+
+        /* Options styling */
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            background: #1e293b;
+            border: 2px solid var(--border-color);
+            padding: 14px 16px;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+
+        .option-item:hover {
+            border-color: rgba(255, 152, 0, 0.5);
+            background: rgba(255, 152, 0, 0.03);
+            transform: translateY(-1px);
+        }
+
+        .option-item.selected {
+            border-color: var(--secondary-color);
+            background: rgba(255, 152, 0, 0.08);
+            box-shadow: 0 4px 12px rgba(255, 152, 0, 0.15);
+        }
+
+        .option-item input[type="radio"],
+        .option-item input[type="checkbox"] {
+            display: none;
+        }
+
+        .custom-indicator {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--text-muted);
+            border-radius: 50%;
+            margin-left: 12px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .option-item input[type="checkbox"] + .custom-indicator {
+            border-radius: 6px;
+        }
+
+        .option-item.selected .custom-indicator {
+            border-color: var(--secondary-color);
+            background: var(--secondary-color);
+        }
+
+        .option-item.selected .custom-indicator::after {
+            content: '✓';
+            color: #000;
+            font-size: 0.75rem;
+            font-weight: 800;
+        }
+
+        .option-text {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Rating Stars Style */
+        .rating-container {
+            display: flex;
+            flex-direction: row-reverse;
+            justify-content: center;
+            gap: 12px;
+            margin: 24px 0;
+        }
+
+        .star-item {
+            font-size: 2.2rem;
+            color: #334155;
+            cursor: pointer;
+            transition: transform 0.15s, color 0.15s;
+        }
+
+        .star-item:hover,
+        .star-item.hovered,
+        .star-item.active {
+            color: var(--secondary-color);
+            transform: scale(1.15);
+        }
+
+        .rating-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 8px;
+            padding: 0 10px;
+        }
+
+        /* Text Input fields */
+        .text-input-wrapper {
+            margin-top: 10px;
+        }
+
+        textarea, input[type="text"], select {
+            width: 100%;
+            background: #0f172a;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 14px;
+            color: #fff;
+            font-size: 0.95rem;
+            resize: none;
+            transition: border-color 0.2s;
+        }
+
+        textarea:focus, input[type="text"]:focus, select:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(255, 152, 0, 0.15);
+        }
+
+        /* Navigation Buttons */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px 24px 20px;
+            border-top: 1px solid var(--border-color);
+            gap: 12px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 14px 20px;
+            border-radius: 14px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-prev {
+            background: #334155;
+            color: #fff;
+        }
+
+        .btn-prev:hover {
+            background: #475569;
+        }
+
+        .btn-next {
+            background: linear-gradient(135deg, var(--primary-color), var(--success-color));
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(46, 125, 50, 0.25);
+        }
+
+        .btn-next:hover {
+            transform: translateY(-1px);
+            opacity: 0.95;
+        }
+
+        .btn-finish {
+            background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+            color: #000;
+            box-shadow: 0 4px 12px rgba(255, 152, 0, 0.3);
+        }
+
+        .btn-finish:hover {
+            transform: translateY(-1px);
+            opacity: 0.95;
+        }
+
+        /* Welcome & Thanks Screens */
+        .welcome-screen, .thanks-screen {
+            text-align: center;
+            padding: 15px 10px;
+        }
+
+        .icon-emoji {
+            font-size: 3.5rem;
+            margin-bottom: 16px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .welcome-screen h2 {
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+        }
+
+        .welcome-screen p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+
+        .thanks-screen h2 {
+            font-size: 1.6rem;
+            color: var(--secondary-color);
+            margin-bottom: 12px;
+        }
+
+        .thanks-screen p {
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        /* Card Image options for question 4 */
+        .image-options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .img-option {
+            background: #1e293b;
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .img-option:hover {
+            border-color: var(--secondary-color);
+        }
+
+        .img-option.selected {
+            border-color: var(--secondary-color);
+            background: rgba(255, 152, 0, 0.08);
+            box-shadow: 0 4px 12px rgba(255, 152, 0, 0.15);
+        }
+
+        .img-emoji {
+            font-size: 2.2rem;
+            margin-bottom: 8px;
+        }
+
+        .img-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .img-option input {
+            display: none;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            padding: 12px;
+            border-top: 1px solid var(--border-color);
+            background: rgba(15, 23, 42, 0.2);
+        }
+    </style>
+</head>
+<body>
+
+<form id="sheenyForm" action="https://formspree.io/f/xrpkawdq" method="POST">
+    <div class="game-container">
+        <!-- Header Banner -->
+        <div class="banner">
+            <h1>تحدّي واستبيان شيني 🥤🥪</h1>
+            <p>فرع جامعة بيرزيت - رأيك بيصنع الفرق!</p>
+            <span class="badge">تحدي تفاعلي سريع ⏱️</span>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-wrapper" id="progressWrapper" style="display: none;">
+            <div class="progress-info">
+                <span class="progress-title" id="sectionTitle">القسم الأول</span>
+                <span class="progress-count" id="progressCount">السؤال 1 من 9</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <!-- Content Area -->
+        <div class="content-area">
+
+            <!-- Screen 0: Welcome Screen -->
+            <div class="screen welcome-screen active" id="screen0">
+                <div class="icon-emoji">🎉🥪</div>
+                <h2>شاركونا الرأي: شو قصتكم مع فرع شيني بالجامعة؟</h2>
+                <p>
+                    أهلاً بكم في التحدي التفاعلي السريع! 3 دقائق خفيفة لنعرف كيف نخلي فرع الجامعة مكانكم المفضل. رأيكم بفرق كثير! 🚀
+                </p>
+                <button type="button" class="btn btn-finish" style="width: 100%;" onclick="startSurvey()">
+                    ابدأ التحدي الآن ⚡
+                </button>
+            </div>
+
+            <!-- Screen 1: Question 1 -->
+            <div class="screen" id="screen1">
+                <span class="section-tag">القسم الأول: الأجواء والانطباع الأول (كسر الجليد ✨🧊)</span>
+                <h3 class="question-title">1. لو بدك توصف فرع "شيني" بالجامعة بكلمة أو إيموجي، شو أول شي بيجي ببالك؟</h3>
+                <div class="options-list">
+                    <label class="option-item" onclick="selectRadio(this)">
+                        <input type="radio" name="q1_impression" value="محطة إنقاذ سريعة بين المحاضرات" required>
+                        <span class="custom-indicator"></span>
+                        <span class="option-text">🏃‍♂️ محطة إنقاذ سريعة بين المحاضرات</span>
+                    </label>
+                    <label class="option-item" onclick="selectRadio(this)">
+                        <input type="radio" name="q1_impression" value="مكان للقعدة والدردشة مع الأصحاب">
+                        <span class="custom-indicator"></span>
+                        <span class="option-text">☕ مكان للقعدة والدردشة مع الأصحاب</span>
+                    </label>
+                    <label class="option-item" onclick="selectRadio(this)">
+                        <input type="radio" name="q1_impression" value="أسعاره بدها إعادة نظر مقارنة بالبدائل!">
+                        <span class="custom-indicator"></span>
+                        <span class="option-text">💸 أسعاره بدها إعادة نظر مقارنة بالبدائل!</span>
+                    </label>
+                    <label class="option-item" onclick="selectRadio(this)">
+                        <input type="radio" name="q1_impression" value="ما بدخله كتير.. بمرق من جنبه بس">
+                        <span class="custom-indicator"></span>
+                        <span class="option-text">🤷‍♂️ ما بدخله كتير.. بمرق من جنبه بس</span>
+                    </label>
+                    <label class="option-item" onclick="selectRadio(this)">
+                        <input type="radio" name="q1_impression" value="غير ذلك">
+                        <span class="custom-indicator"></span>
+                        <span class="option-text">✍️ غير ذلك (اكتب رأيك أدناه)</span>
+                    </label>
+                </div>
+                <div class="text-input-wrapper" id="q1_other_wrapper" style="display: none; margin-top: 12px;">
+                    <input type="text" name="q1_impression_other" placeholder="اكتب وصفك هنا...">
+                </div>
+            </div>
+
+            <!-- Screen 2: Question 2 -->
+            <div class="screen" id="screen2">
+                <span class="section-tag">القسم الأول: الأجواء والانطباع الأول ✨</span>
+                <h3 class="question-title">2. من 1 لـ 5 نجوم ⭐.. قديش الفرع بيلبي احتياجاتك كطالب/ة في جامعة بيرزيت؟</h3>
+                
+                <div class="rating-container">
+                    <span class="star-item" data-value="5" onclick="setRating(5)">★</span>
+                    <span class="star-item" data-value="4" onclick="setRating(4)">★</span>
+                    <span class="star-item" data-value="3" onclick="setRating(3)">★</span>
+                    <span class="star-item" data-value="2" onclick="setRating(2)">★</span>
+                    <span class="star-item" data-value="1" onclick="setRating(1)">★</span>
+                </div>
+                <input type="hidden" name="q2_rating" id="q2_rating_val" value="">
+
+                <div class="rating-labels">
+                    <span>1 = يا دوب بلاقي شي 😟</span>
+                    <span>5 = كل مستلزماتي عنده! 🥰</span>
+                </div>
+            </div>
+
+            <!-- Screen 3: Question 3 -->
+            <div class="screen" id="screen3">
+                <span class="section-tag">القسم الثاني: الأسعار والمقارنة (بصراحة وبدون مجاملة 🤫💰)</span>
+                <h3 class="question-title">3. بينك وبين حالك.. كيف شايف أسعار شيني مقارنة بالبدائل جوا وبرا الجامعة؟</h3>
+                <div class="options-list">
+                    <label class="option-item" onclick="selectRadio(this)">
+                        <input type="radio" name="q3_prices" value="طبيعية ومناسبة لميزانية طالب" required>
+                        <span class="custom-indicator"></span>
+                        <span class="option-text">🟢 طبيعية ومناسبة لميزانية طالب</span>
+                    </label>
+                    <label class="option-item" onclick="selectRadio(this)">
+                        <input type="radio" name="q3_prices" value="أغلى بشوي، بس بستسهل لأنه أقرب">
+                        <span class="custom-indicator"></span>
+                        <span class="option-text">🟡 أغلى بشوي، بس بستسهل لأنه أقرب</span>
+                    </label>
+                    <label class="option-item" onclick="selectRadio(this)">
+                        <input type="radio" name="q3_prices" value="نار! وبرا الجامعة أرخص بكتير">
+                        <span class="custom-indicator"></span>
+                        <span class="option-text">🔴 نار! وبرا الجامعة أرخص بكتير</span>
+                    </label>
+                    <label class="option-item" onclick="selectRadio(this)">
+                        <input type="radio" name="q3_prices" value="ما عمري قارنت الصراحة">
+                        <span class="custom-indicator"></span>
+                        <span class="option-text">🤷‍♂️ ما عمري قارنت الصراحة</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Screen 4: Question 4 -->
+            <div class="screen" id="screen4">
+                <span class="section-tag">القسم الثاني: الأسعار والمقارنة 🍔</span>
+                <h3 class="question-title">4. تخيل معك 15 شيكل وجعان بين المحاضرات.. شو أول شي بتفكر تشتريه من شيني؟</h3>
+                <div class="image-options-grid">
+                    <div class="img-option" onclick="selectImgOption(this)">
+                        <input type="radio" name="q4_choice" value="سندويشة باردة مع مشروب" required>
+                        <div class="img-emoji">🥪🥤</div>
+                        <div class="img-title">سندويشة باردة (لبنة/مرتديلا/جبنة) + مشروب</div>
+                    </div>
+                    <div class="img-option" onclick="selectImgOption(this)">
+                        <input type="radio" name="q4_choice" value="سناك سريع ومسليات">
+                        <div class="img-emoji">🍪🍫</div>
+                        <div class="img-title">سناك سريع (شيبس، بسكوت، شوكولاتة)</div>
+                    </div>
+                    <div class="img-option" onclick="selectImgOption(this)">
+                        <input type="radio" name="q4_choice" value="قهوة/نسكافيه مع قطعة خفيفة">
+                        <div class="img-emoji">☕🥐</div>
+                        <div class="img-title">قهوة / نسكافيه مع قطعة خفيفة</div>
+                    </div>
+                    <div class="img-option" onclick="selectImgOption(this)">
+                        <input type="radio" name="q4_choice" value="بطلع آكل برّا الجامعة أحسن">
+                        <div class="img-emoji">🚶‍♂️🚪</div>
+                        <div class="img-title">بطلع آكل برّا الجامعة أحسن!</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Screen 5: Question 5 -->
+            <div class="screen" id="screen5">
+                <span class="section-tag">القسم الثالث: تحديات الفرع (كشف المستور 🕵️‍♂️🚫)</span>
+                <h3 class="question-title">5. بنعرف إنه ممنوع بيع السندويشات الساخنة والمقالي بالفرع (حسب قيود الجامعة 🥺).. شو أكتر خيار بارد بتتمناه يكون متوفر وبجودة عالية؟</h3>
+                <p class="question-subtitle">يمكنك اختيار أكثر من خيار:</p>
+                <div class="options-list">
+                    <label class="option-item" onclick="toggleCheckbox(this)">
+                        <input type="checkbox" name="q5_cold_options[]" value="سندويشات أجبان وألبان طازة ومنوعة">
+                        <span class="custom-indicator"></span>
+                        <span class="option-text">🧀 سندويشات أجبان وألبان طازة ومنوعة</span>
+                    </label>
+                    <label class="option-item" onclick="toggleCheckbox(this)">
+                        <input type="checkbox" name="q5_cold_options[]" value="خيارات باردة خفيفة ضمن المسموح (مرتديلا / لبنة / جبنة)">
+                        <span class="custom-indicator"></span>
+                        <span class="option-text">🌯 خيارات باردة خفيفة (مرتديلا / لبنة / جبنة)</span>
+                    </label>
+                    <label class="option-item" onclick="toggleCheckbox(this)">
+                        <input type="checkbox" name="q5_cold_options[]" value="سلطات جاهزة ووجبات باردة مشبعة">
+                        <span class="custom-indicator"></span>
+                        <span class="option-text">🥗 سلطات جاهزة ووجبات باردة مشبعة</span>
+                    </label>
+                    <label class="option-item" onclick="toggleCheckbox(this)">
+                        <input type="checkbox" name="q5_cold_options[]" value="معجنات أو مخبوزات باردة مميزة">
+                        <span class="custom-indicator"></span>
+                        <span class="option-text">🥐 معجنات أو مخبوزات باردة مميزة</span>
+                    </label>
+                    <label class="option-item" onclick="toggleCheckbox(this)">
+                        <input type="checkbox" name="q5_cold_options[]" value="اقتراح آخر">
+                        <span class="custom-indicator"></span>
+                        <span class="option-text">✍️ اقتراح آخر (اكتب أدناه)</span>
+                    </label>
+                </div>
+                <div class="text-input-wrapper" id="q5_other_wrapper" style="display: none; margin-top: 12px;">
+                    <input type="text" name="q5_cold_other" placeholder="اكتب اقتراحك هنا...">
+                </div>
+            </div>
+
+            <!-- Screen 6: Question 6 -->
+            <div class="screen" id="screen6">
+                <span class="section-tag">القسم الثالث: تحديات الفرع 👑</span>
+                <h3 class="question-title">6. لو مسكت إدارة فرع شيني ليوم واحد 👑.. شو أول تغيير بتعمله فوراً؟</h3>
+                <div class="options-list">
+                    <label class="option-item" onclick="selectRadio(this)">
+                        <input type="radio" name="q6_change" value="بعمل عروض وخصومات خاصة للطلاب" required>
+                        <span class="custom-indicator"></span>
+                        <span class="option-text">💸 بعمل عروض وخصومات خاصة للطلاب</span>
+                    </label>
+                    <label class="option-item" onclick="selectRadio(this)">
+                        <input type="radio" name="q6_change" value="بسرّع الكاشير عشان أزمة البريك">
+                        <span class="custom-indicator"></span>
+                        <span class="option-text">⚡ بسرّع الكاشير عشان أزمة البريك</span>
+                    </label>
+                    <label class="option-item" onclick="selectRadio(this)">
+                        <input type="radio" name="q6_change" value="بضيف قعدة مريحة أو ركن سريع">
+                        <span class="custom-indicator"></span>
+                        <span class="option-text">🛋️ بضيف قعدة مريحة أو ركن سريع</span>
+                    </label>
+                    <label class="option-item" onclick="selectRadio(this)">
+                        <input type="radio" name="q6_change" value="بنوّع بالمنتجات والأصناف المطلوبة">
+                        <span class="custom-indicator"></span>
+                        <span class="option-text">🛒 بنوّع بالمنتجات والأصناف المطلوبة</span>
+                    </label>
+                    <label class="option-item" onclick="selectRadio(this)">
+                        <input type="radio" name="q6_change" value="فكرة ثانية">
+                        <span class="custom-indicator"></span>
+                        <span class="option-text">💡 فكرة ثانية (اكتبها هنا)</span>
+                    </label>
+                </div>
+                <div class="text-input-wrapper" id="q6_other_wrapper" style="display: none; margin-top: 12px;">
+                    <input type="text" name="q6_change_other" placeholder="اكتب فكرتك هنا...">
+                </div>
+            </div>
+
+            <!-- Screen 7: Question 7 -->
+            <div class="screen" id="screen7">
+                <span class="section-tag">القسم الرابع: العادات والزيارات (ليش بتروح أو ليش بتقاطع؟ 🏃‍♀️)</span>
+                <h3 class="question-title">7. كم مرة بتزور الفرع بالأسبوع؟</h3>
+                <div class="options-list">
+                    <label class="option-item" onclick="selectRadio(this)">
+                        <input type="radio" name="q7_visits" value="كل يوم تقريباً (زبون دائم)" required>
+                        <span class="custom-indicator"></span>
+                        <span class="option-text">🗓️ كل يوم تقريباً (زبون دائم)</span>
+                    </label>
+                    <label class="option-item" onclick="selectRadio(this)">
+                        <input type="radio" name="q7_visits" value="2-3 مرات بالأسبوع">
+                        <span class="custom-indicator"></span>
+                        <span class="option-text">🔄 2-3 مرات بالأسبوع</span>
+                    </label>
+                    <label class="option-item" onclick="selectRadio(this)">
+                        <input type="radio" name="q7_visits" value="مرة بالأسبوع أو عند الحاجة">
+                        <span class="custom-indicator"></span>
+                        <span class="option-text">⏱️ مرة بالأسبوع أو عند الحاجة</span>
+                    </label>
+                    <label class="option-item" onclick="selectRadio(this)">
+                        <input type="radio" name="q7_visits" value="نادراً / ما بزوره بالمرة">
+                        <span class="custom-indicator"></span>
+                        <span class="option-text">❌ نادراً / ما بزوره بالمرة</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Screen 7.1: Conditional Logic (Only shown if user chose "نادراً / ما بزوره بالمرة") -->
+            <div class="screen" id="screen7_1">
+                <span class="section-tag">القسم الرابع: تفاصيل إضافية 🔍</span>
+                <h3 class="question-title">7.1. بما إنك نادراً ما تزور الفرع، وين بتروح تشتري بدائل وشو اللي بيجذبك هناك؟</h3>
+                <div class="text-input-wrapper">
+                    <textarea name="q7_1_conditional" rows="4" placeholder="اكتب أماكن بديلة (مثلاً كافتيريا أخرى، برا الجامعة..) والسبب..."></textarea>
+                </div>
+            </div>
+
+            <!-- Screen 8: Question 8 -->
+            <div class="screen" id="screen8">
+                <span class="section-tag">القسم الخامس: فكرة من ذهب (الختام الحماسي 💎💡)</span>
+                <h3 class="question-title">8. اعطينا فكرة أو منتج تمنيت تلاقيه بشيني الجامعة ومش موجود (ضمن قيود الجامعة والميزانية):</h3>
+                <div class="text-input-wrapper">
+                    <textarea name="q8_golden_idea" rows="4" required placeholder="مثلاً: وجبات فطور صحية، أصناف مخصصة للطلاب، عروض سريعة..."></textarea>
+                </div>
+            </div>
+
+            <!-- Screen 9: Question 9 -->
+            <div class="screen" id="screen9">
+                <span class="section-tag">القسم الخامس: تعريف سريع (اختياري لتحليل العينة)</span>
+                <h3 class="question-title">9. بأي سنة دراسية أنت حالياً؟</h3>
+                <div class="options-list">
+                    <label class="option-item" onclick="selectRadio(this)">
+                        <input type="radio" name="q9_year" value="طالب/ة سنة أولى-ثانية">
+                        <span class="custom-indicator"></span>
+                        <span class="option-text">🌱 طالب/ة سنة أولى - ثانية</span>
+                    </label>
+                    <label class="option-item" onclick="selectRadio(this)">
+                        <input type="radio" name="q9_year" value="طالب/ة سنة ثالثة-رابعة">
+                        <span class="custom-indicator"></span>
+                        <span class="option-text">🎓 طالب/ة سنة ثالثة - رابعة</span>
+                    </label>
+                    <label class="option-item" onclick="selectRadio(this)">
+                        <input type="radio" name="q9_year" value="دراسات عليا">
+                        <span class="custom-indicator"></span>
+                        <span class="option-text">📚 دراسات عليا</span>
+                    </label>
+                    <label class="option-item" onclick="selectRadio(this)">
+                        <input type="radio" name="q9_year" value="أخرى">
+                        <span class="custom-indicator"></span>
+                        <span class="option-text">👥 أخرى</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Screen 10: Thanks Screen -->
+            <div class="screen thanks-screen" id="screen10">
+                <div class="icon-emoji">🎉🙌</div>
+                <h2>يعطيكم ألف عافية!</h2>
+                <p>مشاركتكم رح تساعدنا نقدم تحليل واقعي ومفيد لفرع شيني في جامعة بيرزيت.</p>
+                <div style="background: rgba(16, 185, 129, 0.15); border: 1px dashed var(--success-color); border-radius: 12px; padding: 12px; margin-bottom: 20px;">
+                    <p style="color: var(--success-color); font-weight: 700; font-size: 0.9rem; margin-bottom: 0;">✓ تم حفظ إجاباتك بنجاح!</p>
+                </div>
+                <button type="button" class="btn btn-prev" style="width: 100%;" onclick="resetSurvey()">
+                    ابدأ من جديد 🔄
+                </button>
+            </div>
+
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="nav-buttons" id="navButtons" style="display: none;">
+            <button type="button" class="btn btn-prev" id="btnPrev" onclick="prevScreen()">السابق</button>
+            <button type="button" class="btn btn-next" id="btnNext" onclick="nextScreen()">التالي ➔</button>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            نموذج تفاعلي لفرع شيني - جامعة بيرزيت ❤️
+        </div>
+    </div>
+</form>
+
+<script>
+    let currentScreen = 0;
+    const screens = [
+        'screen0', 'screen1', 'screen2', 'screen3', 'screen4', 
+        'screen5', 'screen6', 'screen7', 'screen7_1', 'screen8', 'screen9', 'screen10'
+    ];
+    
+    const sections = {
+        'screen1': 'القسم الأول: الأجواء والانطباع الأول',
+        'screen2': 'القسم الأول: الأجواء والانطباع الأول',
+        'screen3': 'القسم الثاني: الأسعار والمقارنة',
+        'screen4': 'القسم الثاني: الأسعار والمقارنة',
+        'screen5': 'القسم الثالث: تحديات الفرع',
+        'screen6': 'القسم الثالث: تحديات الفرع',
+        'screen7': 'القسم الرابع: العادات والزيارات',
+        'screen7_1': 'القسم الرابع: تفاصيل إضافية',
+        'screen8': 'القسم الخامس: فكرة من ذهب',
+        'screen9': 'القسم الخامس: تعريف سريع'
+    };
+
+    function startSurvey() {
+        currentScreen = 1;
+        updateScreen();
+        document.getElementById('progressWrapper').style.display = 'block';
+        document.getElementById('navButtons').style.display = 'flex';
+    }
+
+    function updateScreen() {
+        // Hide all screens
+        screens.forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.classList.remove('active');
+        });
+
+        // Show active screen
+        const activeId = screens[currentScreen];
+        document.getElementById(activeId).classList.add('active');
+
+        // Nav buttons visibility
+        const btnPrev = document.getElementById('btnPrev');
+        const btnNext = document.getElementById('btnNext');
+
+        if (currentScreen === 0 || currentScreen === screens.length - 1) {
+            document.getElementById('navButtons').style.display = 'none';
+            document.getElementById('progressWrapper').style.display = 'none';
+        } else {
+            document.getElementById('navButtons').style.display = 'flex';
+            document.getElementById('progressWrapper').style.display = 'block';
+            
+            // Previous button logic
+            if (currentScreen === 1) {
+                btnPrev.style.visibility = 'hidden';
+            } else {
+                btnPrev.style.visibility = 'visible';
+            }
+
+            // Next / Finish button label
+            if (currentScreen === screens.length - 2) {
+                btnNext.textContent = 'إرسال وإنهاء التحدّي 🏆';
+                btnNext.className = 'btn btn-finish';
+            } else {
+                btnNext.textContent = 'التالي ➔';
+                btnNext.className = 'btn btn-next';
+            }
+        }
+
+        // Progress update
+        updateProgress();
+    }
+
+    function updateProgress() {
+        const activeId = screens[currentScreen];
+        if (sections[activeId]) {
+            document.getElementById('sectionTitle').textContent = sections[activeId];
+            
+            // Calculate progress percentage excluding welcome, conditional and thanks
+            const totalQuestions = 9;
+            let currentQNum = currentScreen;
+            if (currentScreen >= 8) currentQNum = currentScreen - 1; // offset conditional screen 7.1
+            
+            document.getElementById('progressCount').textContent = `السؤال ${currentQNum} من ${totalQuestions}`;
+            const pct = Math.round((currentQNum / totalQuestions) * 100);
+            document.getElementById('progressFill').style.width = `${pct}%`;
+        }
+    }
+
+    function nextScreen() {
+        if (!validateCurrentScreen()) {
+            alert('الرجاء اختيار إجابة أو ملء الحقل للمتابعة 😊');
+            return;
+        }
+
+        // Handle conditional logic for Q7
+        if (currentScreen === 7) {
+            const selectedVisit = document.querySelector('input[name="q7_visits"]:checked');
+            if (selectedVisit && selectedVisit.value.includes('نادراً')) {
+                currentScreen = 8; // move to screen7_1
+            } else {
+                currentScreen = 9; // skip screen7_1 to screen8
+            }
+        } else if (currentScreen === 8) {
+            currentScreen = 9; // move from screen7_1 to screen8
+        } else if (currentScreen === screens.length - 2) {
+            // Last question before submission
+            submitForm();
+            return;
+        } else {
+            currentScreen++;
+        }
+
+        updateScreen();
+    }
+
+    function prevScreen() {
+        if (currentScreen === 9) {
+            const selectedVisit = document.querySelector('input[name="q7_visits"]:checked');
+            if (selectedVisit && selectedVisit.value.includes('نادراً')) {
+                currentScreen = 8; // back to screen7_1
+            } else {
+                currentScreen = 7; // skip screen7_1 back to screen7
+            }
+        } else if (currentScreen === 8) {
+            currentScreen = 7;
+        } else if (currentScreen > 1) {
+            currentScreen--;
+        }
+        updateScreen();
+    }
+
+    function validateCurrentScreen() {
+        const activeId = screens[currentScreen];
+        const screenEl = document.getElementById(activeId);
+        
+        // Check required radio inputs
+        const radios = screenEl.querySelectorAll('input[type="radio"]');
+        if (radios.length > 0) {
+            let checked = false;
+            radios.forEach(r => { if (r.checked) checked = true; });
+            return checked;
+        }
+
+        // Check required rating
+        if (activeId === 'screen2') {
+            return document.getElementById('q2_rating_val').value !== '';
+        }
+
+        // Check textareas
+        const textareas = screenEl.querySelectorAll('textarea[required]');
+        for (let ta of textareas) {
+            if (ta.value.trim() === '') return false;
+        }
+
+        return true;
+    }
+
+    function selectRadio(el) {
+        const parent = el.closest('.options-list');
+        parent.querySelectorAll('.option-item').forEach(item => item.classList.remove('selected'));
+        el.classList.add('selected');
+        
+        const radio = el.querySelector('input[type="radio"]');
+        radio.checked = true;
+
+        // Other input toggle logic for Q1, Q5, Q6
+        if (radio.name === 'q1_impression') {
+            document.getElementById('q1_other_wrapper').style.display = (radio.value === 'غير ذلك') ? 'block' : 'none';
+        }
+        if (radio.name === 'q6_change') {
+            document.getElementById('q6_other_wrapper').style.display = (radio.value === 'فكرة ثانية') ? 'block' : 'none';
+        }
+    }
+
+    function toggleCheckbox(el) {
+        const checkbox = el.querySelector('input[type="checkbox"]');
+        checkbox.checked = !checkbox.checked;
+        el.classList.toggle('selected', checkbox.checked);
+
+        if (checkbox.value === 'اقتراح آخر') {
+            document.getElementById('q5_other_wrapper').style.display = checkbox.checked ? 'block' : 'none';
+        }
+    }
+
+    function selectImgOption(el) {
+        const grid = el.closest('.image-options-grid');
+        grid.querySelectorAll('.img-option').forEach(item => item.classList.remove('selected'));
+        el.classList.add('selected');
+        const radio = el.querySelector('input[type="radio"]');
+        radio.checked = true;
+    }
+
+    function setRating(val) {
+        document.getElementById('q2_rating_val').value = val;
+        const stars = document.querySelectorAll('.star-item');
+        stars.forEach(star => {
+            const starVal = parseInt(star.getAttribute('data-value'));
+            if (starVal <= val) {
+                star.classList.add('active');
+            } else {
+                star.classList.remove('active');
+            }
+        });
+    }
+
+    function submitForm() {
+        const form = document.getElementById('sheenyForm');
+        
+        // Show submission loading state
+        const btnNext = document.getElementById('btnNext');
+        btnNext.disabled = true;
+        btnNext.textContent = 'جاري الإرسال... ⏳';
+
+        // Submit to Formspree
+        fetch(form.action, {
+            method: form.method,
+            body: new FormData(form),
+            headers: {
+                'Accept': 'application/json'
+            }
+        }).then(response => {
+            if (response.ok) {
+                currentScreen = screens.length - 1; // Go to thanks screen
+                updateScreen();
+            } else {
+                alert('حدث خطأ أثناء الإرسال، يرجى المحاولة مرة أخرى.');
+                btnNext.disabled = false;
+                btnNext.textContent = 'إرسال وإنهاء التحدّي 🏆';
+            }
+        }).catch(error => {
+            alert('حدث خطأ في الاتصال، يرجى المحاولة مرة أخرى.');
+            btnNext.disabled = false;
+            btnNext.textContent = 'إرسال وإنهاء التحدّي 🏆';
+        });
+    }
+
+    function resetSurvey() {
+        document.getElementById('sheenyForm').reset();
+        document.querySelectorAll('.option-item, .img-option').forEach(el => el.classList.remove('selected'));
+        document.querySelectorAll('.star-item').forEach(el => el.classList.remove('active'));
+        document.getElementById('q2_rating_val').value = '';
+        document.getElementById('q1_other_wrapper').style.display = 'none';
+        document.getElementById('q5_other_wrapper').style.display = 'none';
+        document.getElementById('q6_other_wrapper').style.display = 'none';
+        currentScreen = 0;
+        updateScreen();
+    }
+</script>
+
+</body>
+</html>
